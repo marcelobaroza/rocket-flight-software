@@ -1,0 +1,23 @@
+; EXAMPLE DATA - NOT A CERTIFIED MOTOR CURVE
+; Synthetic H-class thrust curve created for this repository so the simulator
+; has a realistic example without redistributing a manufacturer's data.
+; Shape: fast rise, peak near 230 N, regressive burn, burnout near 1.6 s.
+; Total impulse is about 240 N.s, which is in the H range (160-320 N.s).
+; Replace this file with a real curve downloaded from https://www.thrustcurve.org
+; for the motor you actually fly, and update config/flight_config.yaml.
+;
+; name  diameter_mm  length_mm  delays  propellant_kg  total_kg  manufacturer
+EXAMPLE-H 29 124 0 0.125 0.240 EXAMPLE
+   0.000 0.0
+   0.030 180.0
+   0.080 230.0
+   0.150 215.0
+   0.300 190.0
+   0.500 170.0
+   0.700 155.0
+   0.900 145.0
+   1.100 135.0
+   1.300 120.0
+   1.450 80.0
+   1.550 25.0
+   1.600 0.0

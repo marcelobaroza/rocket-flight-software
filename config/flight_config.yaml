@@ -1,0 +1,82 @@
+# Flight software configuration.
+# Every tunable value lives here so it can be changed without editing Python.
+# Units are SI: metres, kilograms, seconds, newtons.
+
+rocket:
+  name: "Example 76 mm H/I rocket"
+  length_m: 1.00
+  diameter_m: 0.076          # design not frozen; 66-76 mm is the recommended range
+  # Mass of the rocket without the motor, including recovery gear.
+  dry_mass_kg: 1.60
+  drag_coefficient: 0.55
+
+motor:
+  file: "data/motors/example_h_motor.eng"
+
+environment:
+  gravity_mps2: 9.80665
+  air_density_kgm3: 1.225
+  pad_pressure_pa: 101325.0
+  pad_altitude_msl_m: 0.0
+
+simulation:
+  dt_s: 0.005
+  max_time_s: 240.0
+  seed: 7
+  launch_delay_s: 1.0        # time on the pad before ignition
+  output_dir: "output"
+
+sensors:
+  barometer_noise_std_pa: 4.0
+  accelerometer_noise_std_mps2: 0.35
+  accelerometer_bias_mps2: 0.05
+  gyro_noise_std_rps: 0.01
+  gps_noise_std_m: 2.5
+  gps_rate_hz: 5.0
+
+estimation:
+  process_noise_jerk: 40.0
+  baro_variance_m2: 0.20
+  accel_variance: 0.20
+
+flight:
+  launch_accel_mps2: 15.0
+  launch_debounce_s: 0.04
+  min_boost_s: 0.20
+  burnout_accel_mps2: 0.0
+  burnout_debounce_s: 0.05
+  apogee_velocity_mps: 0.5
+  apogee_debounce_s: 0.10
+  baro_drop_m: 2.0
+  apogee_backup_s: 14.0
+  landed_altitude_max_m: 8.0
+  landed_speed_mps: 1.5
+  landed_debounce_s: 0.8
+
+recovery:
+  armed_at_start: true
+  main_deploy_altitude_m: 180.0
+  drogue_backup_s: 16.0
+  main_backup_after_apogee_s: 40.0
+  main_backup_max_altitude_m: 280.0
+  fire_pulse_s: 1.0
+  drogue_continuity: true
+  main_continuity: true
+
+parachutes:
+  drogue_diameter_m: 0.30
+  drogue_cd: 1.50
+  main_diameter_m: 0.90
+  main_cd: 1.50
+
+stability:
+  nose_shape: "ogive"        # conical, ogive or parabolic
+  nose_length_m: 0.22
+  body_diameter_m: 0.076
+  fin_count: 3
+  fin_root_chord_m: 0.12
+  fin_tip_chord_m: 0.05
+  fin_span_m: 0.075
+  fin_sweep_m: 0.06          # leading-edge sweep distance
+  fin_root_le_from_nose_m: 0.86
+  cg_from_nose_m: 0.62
